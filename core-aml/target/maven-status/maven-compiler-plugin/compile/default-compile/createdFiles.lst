@@ -1,0 +1,3 @@
+com\banking\core\aml\CoreAmlApplication.class
+com\banking\core\aml\controller\AmlController.class
+com\banking\core\aml\controller\HealthController.class

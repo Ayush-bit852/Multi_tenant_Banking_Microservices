@@ -1,0 +1,9 @@
+com\banking\core\auth\multitenant\SchemaMultiTenantConnectionProvider.class
+com\banking\core\auth\controller\HealthController.class
+com\banking\core\auth\multitenant\HibernateMultiTenantConfig.class
+com\banking\core\auth\multitenant\TenantIdentifierResolver.class
+com\banking\core\auth\CoreAuthApplication.class
+com\banking\core\auth\multitenant\TenantContext.class
+com\banking\core\auth\multitenant\TenantFilterConfiguration.class
+com\banking\core\auth\multitenant\TenantFilter.class
+com\banking\core\auth\controller\AuthController.class

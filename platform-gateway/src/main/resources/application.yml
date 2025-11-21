@@ -1,0 +1,55 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: platform-gateway
+  cloud:
+    gateway:
+          discovery:
+            locator:
+              enabled: true
+
+          routes:
+            - id: core-accounts
+              uri: lb://core-accounts
+              predicates:
+                - Path=/accounts/**
+
+            - id: core-aml
+              uri: lb://core-aml
+              predicates:
+                - Path=/aml/**
+
+            - id: core-auth
+              uri: lb://core-auth
+              predicates:
+                - Path=/auth/**
+
+            - id: core-customers
+              uri: lb://core-customers
+              predicates:
+                - Path=/customers/**
+
+            - id: core-loans
+              uri: lb://core-loans
+              predicates:
+                - Path=/loans/**
+
+            - id: core-payment
+              uri: lb://core-payment
+              predicates:
+                - Path=/payment/**
+
+            - id: platform-dashboard
+              uri: lb://platform-dashboard
+              predicates:
+                - Path=/dashboard/**
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://platform-discovery:8761/eureka/
+

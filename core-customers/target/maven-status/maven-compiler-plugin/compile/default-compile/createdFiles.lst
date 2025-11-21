@@ -1,0 +1,11 @@
+com\banking\core\customers\CoreCustomersApplication.class
+com\banking\core\customers\multitenant\HibernateMultiTenantConfig.class
+com\banking\core\customers\entity\Customer.class
+com\banking\core\customers\controller\HealthController.class
+com\banking\core\customers\multitenant\SchemaMultiTenantConnectionProvider.class
+com\banking\core\customers\multitenant\TenantFilterConfiguration.class
+com\banking\core\customers\repo\CustomerRepository.class
+com\banking\core\customers\controller\CustomerController.class
+com\banking\core\customers\multitenant\TenantFilter.class
+com\banking\core\customers\multitenant\TenantContext.class
+com\banking\core\customers\multitenant\TenantIdentifierResolver.class

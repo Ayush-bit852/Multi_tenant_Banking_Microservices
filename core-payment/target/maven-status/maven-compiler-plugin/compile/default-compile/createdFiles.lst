@@ -1,0 +1,3 @@
+com\banking\core\payment\CorePaymentApplication.class
+com\banking\core\payment\controller\HealthController.class
+com\banking\core\payment\controller\PaymentController.class

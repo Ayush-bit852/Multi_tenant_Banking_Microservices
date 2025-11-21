@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Encoding">
+    <file url="file://$PROJECT_DIR$/core-accounts/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/core-aml/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/core-auth/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/core-customers/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/core-loans/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/core-payment/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/platform-dashboard/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/platform-discovery/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/platform-gateway/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/src/main/resources" charset="UTF-8" />
+  </component>
+</project>

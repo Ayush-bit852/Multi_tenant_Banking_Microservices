@@ -1,0 +1,149 @@
+version: "3.8"
+
+services:
+
+  mariadb:
+    image: mariadb:10.6
+    container_name: mariadb
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: platformdb
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    networks:
+      - platform-net
+
+  adminer:
+    image: adminer
+    container_name: adminer
+    restart: unless-stopped
+    environment:
+      ADMINER_DEFAULT_SERVER: mariadb
+    ports:
+      - "8081:8080"
+    networks:
+      - platform-net
+
+  platform-discovery:
+    build:
+      context: .
+      dockerfile: platform-discovery/Dockerfile
+    container_name: platform-discovery
+    ports:
+      - "8761:8761"
+    depends_on:
+      - mariadb
+    networks:
+      - platform-net
+
+  platform-gateway:
+    build:
+      context: .
+      dockerfile: platform-gateway/Dockerfile
+    container_name: platform-gateway
+    ports:
+      - "8080:8080"
+    depends_on:
+      - platform-discovery
+    networks:
+      - platform-net
+
+  core-accounts:
+    build:
+      context: .
+      dockerfile: core-accounts/Dockerfile
+    container_name: core-accounts
+    ports:
+      - "9201:9201"
+    depends_on:
+      - mariadb
+      - platform-discovery
+    networks:
+      - platform-net
+
+  core-aml:
+    build:
+      context: .
+      dockerfile: core-aml/Dockerfile
+    container_name: core-aml
+    ports:
+      - "9202:9202"
+    depends_on:
+      - mariadb
+      - platform-discovery
+    networks:
+      - platform-net
+
+  core-auth:
+    build:
+      context: .
+      dockerfile: core-auth/Dockerfile
+    container_name: core-auth
+    ports:
+      - "9203:9203"
+    depends_on:
+      - mariadb
+      - platform-discovery
+    networks:
+      - platform-net
+
+  core-customers:
+    build:
+      context: .
+      dockerfile: core-customers/Dockerfile
+    container_name: core-customers
+    ports:
+      - "9204:9204"
+    depends_on:
+      - mariadb
+      - platform-discovery
+    networks:
+      - platform-net
+
+  core-loans:
+    build:
+      context: .
+      dockerfile: core-loans/Dockerfile
+    container_name: core-loans
+    ports:
+      - "9205:9205"
+    depends_on:
+      - mariadb
+      - platform-discovery
+    networks:
+      - platform-net
+
+  core-payment:
+    build:
+      context: .
+      dockerfile: core-payment/Dockerfile
+    container_name: core-payment
+    ports:
+      - "9206:9206"
+    depends_on:
+      - mariadb
+      - platform-discovery
+    networks:
+      - platform-net
+
+  platform-dashboard:
+    build:
+      context: .
+      dockerfile: platform-dashboard/Dockerfile
+    container_name: platform-dashboard
+    ports:
+      - "9300:9300"
+    depends_on:
+      - platform-discovery
+    networks:
+      - platform-net
+
+networks:
+  platform-net:
+    driver: bridge
+
+volumes:
+  mariadb_data:

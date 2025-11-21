@@ -1,0 +1,11 @@
+com\banking\core\loans\entity\Loan.class
+com\banking\core\loans\multitenant\SchemaMultiTenantConnectionProvider.class
+com\banking\core\loans\multitenant\TenantIdentifierResolver.class
+com\banking\core\loans\repo\LoanRepository.class
+com\banking\core\loans\multitenant\TenantContext.class
+com\banking\core\loans\multitenant\TenantFilter.class
+com\banking\core\loans\multitenant\TenantFilterConfiguration.class
+com\banking\core\loans\controller\LoanController.class
+com\banking\core\loans\controller\HealthController.class
+com\banking\core\loans\CoreLoansApplication.class
+com\banking\core\loans\multitenant\HibernateMultiTenantConfig.class

@@ -1,0 +1,3 @@
+com\banking\platform\dashboard\PlatformDashboardApplication.class
+com\banking\platform\dashboard\controller\AggregatorController.class
+com\banking\platform\dashboard\controller\HealthController.class
